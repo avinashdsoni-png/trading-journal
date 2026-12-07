@@ -911,6 +911,8 @@ td {
 #page-sluice .sl-side{font-size:11px;color:var(--text2);margin-top:4px}
 #page-mom .mo-evc .mo-bar select{background:var(--bg3);border:1px solid var(--border);border-radius:5px;padding:3px 5px;color:var(--text);font-size:12px}
 #page-mom .mo-evc .mo-bar input[type=number]{width:56px}
+#page-mom .mo-evc .mo-bar .mo-52 span{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--text2)}
+#page-mom .mo-evc .mo-bar .mo-52 input[type=number]{width:50px}
 #page-mom .mo-evcq{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:10.5px;color:var(--text3);margin:2px 0 6px}
 #page-mom .mo-evcq b{color:var(--text2);font-weight:600}
 #page-mom .mo-lane{font-size:10px;color:var(--text2);white-space:nowrap}
@@ -1625,7 +1627,7 @@ tr.flt-row .flt2{display:flex;gap:3px}
           <button class="btn btn-gold btn-sm" id="slAddUni">+ Universe</button>
         </div>
       </div>
-      <p class="rs-sub">A sluice box: the gravel washes through, the gold stays at the riffles. One screener export per universe per week feeds all three riffles &mdash; <b>1 &middot; RS Score</b> (Step 1 among peers, Step 2 against the index, Step 3 combined), <b>2 &middot; Momentum</b> (smooth &middot; 12-1 &middot; 6-1) and <b>3 &middot; EVC rungs</b>. The Step 1 and Step 2 tables stay folded until you click them; Step 3 is always open. Every universe has a side: a <b>long</b> universe reads the ladder upwards, a <b>short</b> one reads it upside down.</p>
+      <p class="rs-sub">A sluice box: the gravel washes through, the gold stays at the riffles. One screener export per universe per week feeds all three riffles &mdash; <b>1 &middot; RS Score</b> (Step 1 among peers, Step 2 against the index, Step 3 combined), <b>2 &middot; Momentum</b> (smooth &middot; 12-1 &middot; 6-1) and <b>3 &middot; EVC rungs</b> (with two 52-week filters on by default: at least 30&nbsp;% above the 52-week low, within 25&nbsp;% of the 52-week high &mdash; a name at the high always passes). The Step 1 and Step 2 tables stay folded until you click them; Step 3 is always open. Every universe has a side: a <b>long</b> universe reads the ladder upwards, a <b>short</b> one reads it upside down.</p>
       <div class="sl-jump"><a href="#slStage1">1 &middot; RS Score</a><a href="#slStage2">2 &middot; Momentum</a><a href="#slStage3">3 &middot; EVC rungs</a><span class="rs-note" id="slHint" style="margin:0 0 0 auto"></span></div>
 
       <div class="rs-card" id="slTop">
@@ -1952,6 +1954,8 @@ tr.flt-row .flt2{display:flex;gap:3px}
               <label title="Stack tidiness: of the 10 EMA pairs (5·10·20·50·100), how many sit in this side's order — 10 = a perfect stack">Stack ≥ <select id="moEvcStack"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
               <label title="10–20 gap in ATR(14), in this side's direction — the chart's x-axis. Empty = off.">Gap ≥ <input type="number" id="moEvcGapMin" step="0.1" placeholder="—"></label>
               <label title="Upper bound of the 10–20 gap in ATR (a wide gap = a mature cycle). Empty = off.">Gap ≤ <input type="number" id="moEvcGapMax" step="0.1" placeholder="—"></label>
+              <span class="mo-sw mo-52" title="52-week low filter (on by default): price ÷ 52-week low − 1 must be at least this many %. Needs a 52 Week Low column in the export — without it the filter idles and the subtitle says so."><div class="mo-tg" id="moEvcLowOn"></div><span>52w low ≥ <input type="number" id="moEvcLowMin" step="1" min="0"> % up</span></span>
+              <span class="mo-sw mo-52" title="52-week high filter (on by default): price may sit at most this many % under the 52-week high — price ÷ 52-week high − 1 ≥ −this. At or above the high (a fresh 52-week or all-time high) always passes. Needs a 52 Week High column in the export."><div class="mo-tg" id="moEvcHighOn"></div><span>52w high ≤ <input type="number" id="moEvcHighMax" step="1" min="0"> % under</span></span>
               <label title="EXTENDED when price is more than this many ATR(14) past the 10 EMA on V">10 MA ≤ <input type="number" id="moEvcExt10" step="0.25"> ATR</label>
               <label title="EXTENDED when price is more than this many ATR(14) past the 5 EMA on V">5 MA ≤ <input type="number" id="moEvcExt5" step="0.25"> ATR</label>
               <div class="mo-seg" id="moEvcUnits" title="Distances in the table: % of price or ATR(14) units"><button data-u="pct" class="on">%</button><button data-u="atr">ATR</button></div>
@@ -1965,7 +1969,7 @@ tr.flt-row .flt2{display:flex;gap:3px}
             <div class="mo-evcb" id="moEvcBlocks"></div>
             <div style="position:relative;height:540px"><canvas id="moEvcChart"></canvas></div>
             <div style="overflow:auto;max-height:52vh;border:1px solid var(--border);border-radius:8px;margin-top:8px" id="moEvcTable"></div>
-            <div class="mo-note" style="margin-top:6px" id="moEvcNote"><b>The rungs.</b> Every dot is one name of the momentum export list above (Top N after the industry cap), read through your EVC rules from the same export. <b>Up / down</b> = the rung price stands on: climb from the 100 — 100 → 50 → 20 → 10 → 5 — and the first average not cleared is where you stand (inside a lane the height is price&rsquo;s share of the way from the lower to the upper average; in the top lane it is ATRs past the 5, pinned at the EXTENDED line). Names under the 100 climb the same ladder downwards, so a short universe lives in the lower half. <b>Left / right</b> = the 10–20 gap &divide; ATR on V: left of zero the 10 is under the 20 (OFF for a long), right of it the cycle is validated and widening. <b>Filled</b> dot = tidy stack (&ge; 9 of the 10 EMA pairs in order), <b>hollow</b> = messy; a <b>white ring</b> = the weekly 10 vs 20 disagrees with this side. Colour = location, which is simply the band price stands in: RIDING (above the 5) &middot; MMB (10 → 5, the pause — your entry zone with 10 &gt; 20) &middot; WATCH (20 → 10: a flush being bought back or a pullback still falling — the chart decides; the arrow and the Read say which side it came from in the previous upload) &middot; FLUSH (at or under the 20, not validated; SQUEEZE in a short universe) &middot; EXTENDED (beyond the ATR limits — never enter) &middot; OFF (10 on the wrong side of the 20) &middot; BROKEN (past the 50 the wrong way). <b>Blocks</b>: click an empty spot of the chart to select that lane on that side of the gate (several at once; click again to drop one) — the table and the export then hold only the names inside. <b>Tails</b> = the memory: each dot drags its path through the stored uploads (solid bead = in that week&rsquo;s export list under today&rsquo;s settings, hollow = in the file but not in the list; a break = not in the file). <b>Ghosts</b> = names from recent lists missing from this upload, faded at their last place. Click a dot to light its whole path and open its story. Columns the export needs: EMA 5 &middot; 10 &middot; 20 &middot; 50 &middot; 100 (1 day), EMA 10 &middot; 20 (1 week), ATR 14 (1 day).</div>
+            <div class="mo-note" style="margin-top:6px" id="moEvcNote"><b>The rungs.</b> Every dot is one name of the momentum export list above (Top N after the industry cap), read through your EVC rules from the same export. <b>Up / down</b> = the rung price stands on: climb from the 100 — 100 → 50 → 20 → 10 → 5 — and the first average not cleared is where you stand (inside a lane the height is price&rsquo;s share of the way from the lower to the upper average; in the top lane it is ATRs past the 5, pinned at the EXTENDED line). Names under the 100 climb the same ladder downwards, so a short universe lives in the lower half. <b>Left / right</b> = the 10–20 gap &divide; ATR on V: left of zero the 10 is under the 20 (OFF for a long), right of it the cycle is validated and widening. <b>Filled</b> dot = tidy stack (&ge; 9 of the 10 EMA pairs in order), <b>hollow</b> = messy; a <b>white ring</b> = the weekly 10 vs 20 disagrees with this side. Colour = location, which is simply the band price stands in: RIDING (above the 5) &middot; MMB (10 → 5, the pause — your entry zone with 10 &gt; 20) &middot; WATCH (20 → 10: a flush being bought back or a pullback still falling — the chart decides; the arrow and the Read say which side it came from in the previous upload) &middot; FLUSH (at or under the 20, not validated; SQUEEZE in a short universe) &middot; EXTENDED (beyond the ATR limits — never enter) &middot; OFF (10 on the wrong side of the 20) &middot; BROKEN (past the 50 the wrong way). <b>Blocks</b>: click an empty spot of the chart to select that lane on that side of the gate (several at once; click again to drop one) — the table and the export then hold only the names inside. <b>Tails</b> = the memory: each dot drags its path through the stored uploads (solid bead = in that week&rsquo;s export list under today&rsquo;s settings, hollow = in the file but not in the list; a break = not in the file). <b>Ghosts</b> = names from recent lists missing from this upload, faded at their last place. Click a dot to light its whole path and open its story. <b>52-week filters</b> (on by default, both percentages editable): price &divide; 52-week low &minus; 1 &ge; 30&nbsp;% — the name has already lifted well off its low; and price &divide; 52-week high &minus; 1 &ge; &minus;25&nbsp;% — it sits within a quarter of its high, and a name at or above the high (a fresh 52-week or all-time high) always passes. An upload without the two columns leaves that filter idle (the subtitle says so) rather than blanking the chart. Columns the export needs: EMA 5 &middot; 10 &middot; 20 &middot; 50 &middot; 100 (1 day), EMA 10 &middot; 20 (1 week), ATR 14 (1 day), 52 Week High, 52 Week Low.</div>
           </details>
 
     </div>
@@ -5131,12 +5135,14 @@ document.getElementById('lockInput').addEventListener('keydown', e => {
     OFF:"10 over the 20 on V: the validation timeframe is not in short context. Watch only.",
     BROKEN:"Over the 50: the short structure is broken — out of the list until it rebuilds."};
   const EVC_NAME_S={FLUSH:"SQUEEZE"};                       // what a short universe calls the mirrored location
-  let EVC={off:[],cOnly:false,allOnly:false,slopeOnly:false,earnSkip:false,minAlign:0,stackMin:0,gapMin:null,gapMax:null,ext10:2,ext5:1,units:"pct",tails:1,ghosts:true,labels:true};
+  let EVC={off:[],cOnly:false,allOnly:false,slopeOnly:false,earnSkip:false,minAlign:0,stackMin:0,gapMin:null,gapMax:null,ext10:2,ext5:1,units:"pct",tails:1,ghosts:true,labels:true,lowOn:true,lowMin:30,highOn:true,highMax:25};
+  let HAS52={lo:false,hi:false};                              // does this upload carry the 52-week columns? (no column = that filter idles, nothing is blanked)
   let EVC_BLOCKS=[];                                          // selected blocks (lane × gate side), e.g. "u5r" — a selection, not a setting: not persisted
   let evcChart=null, evcState=null, HX={}, PICKC={}, evcFocus=null, evcChips=null, evcChipSide=null;
   function saveEvc(){ try{ localStorage.setItem("mo_evc",JSON.stringify(EVC)); }catch(e){} }
   function loadEvc(){ try{ const o=JSON.parse(localStorage.getItem("mo_evc")||"null"); if(o&&typeof o==="object"){ delete o.view; delete o.metric; delete o.eOnly; EVC=Object.assign(EVC,o); } }catch(e){}
-    if(!Array.isArray(EVC.off)) EVC.off=[]; EVC.off=EVC.off.filter(l=>EVC_LOCS.includes(l)); EVC.tails=[0,1,3,6,99].includes(+EVC.tails)?+EVC.tails:1; if(!(EVC.ext10>0)) EVC.ext10=2; if(!(EVC.ext5>0)) EVC.ext5=1; }
+    if(!Array.isArray(EVC.off)) EVC.off=[]; EVC.off=EVC.off.filter(l=>EVC_LOCS.includes(l)); EVC.tails=[0,1,3,6,99].includes(+EVC.tails)?+EVC.tails:1; if(!(EVC.ext10>0)) EVC.ext10=2; if(!(EVC.ext5>0)) EVC.ext5=1;
+    if(typeof EVC.lowOn!=="boolean") EVC.lowOn=true; if(!(EVC.lowMin>=0)) EVC.lowMin=30; if(typeof EVC.highOn!=="boolean") EVC.highOn=true; if(!(EVC.highMax>=0)) EVC.highMax=25; }
   const F2_KEY="mo_f2";
   function saveF2(){ try{ localStorage.setItem(F2_KEY,JSON.stringify({smMin,volMax,clMin,post:[...postSet],mapFit,mapLabels})); }catch(e){} }
   function loadF2(){ try{ const o=JSON.parse(localStorage.getItem(F2_KEY)||"{}")||{}; smMin=o.smMin==null?null:+o.smMin; volMax=o.volMax==null?null:+o.volMax; clMin=o.clMin==null?null:+o.clMin;
@@ -5251,7 +5257,9 @@ document.getElementById('lockInput').addEventListener('keydown', e => {
     ["e50",  [/exponential moving average[\s,(]*50\b(?!.*(week|hour|min|month))/i]],
     ["e100", [/exponential moving average[\s,(]*100\b(?!.*(week|hour|min|month))/i]],
     ["e200", [/exponential moving average[\s,(]*200\b(?!.*(week|hour|min|month))/i]],
-    ["atr",  [/average true range(?!\s*%)(?!.*(week|hour|min|month))/i]]
+    ["atr",  [/average true range(?!\s*%)(?!.*(week|hour|min|month))/i]],
+    ["hi52", [/^52[\s-]*w(?:ee)?k?s?[\s,-]*high$/i,/52[\s-]*w(?:ee)?k?s?[\s,-]*high(?!.*(?:currency|date|%))/i,/^high[\s,-]*52[\s-]*w(?:ee)?k?s?(?!.*(?:currency|date|%))/i,/high.*52[\s-]*w(?:ee)?k?(?!.*(?:currency|date|%))/i]],
+    ["lo52", [/^52[\s-]*w(?:ee)?k?s?[\s,-]*low$/i,/52[\s-]*w(?:ee)?k?s?[\s,-]*low(?!.*(?:currency|date|%))/i,/^low[\s,-]*52[\s-]*w(?:ee)?k?s?(?!.*(?:currency|date|%))/i,/low.*52[\s-]*w(?:ee)?k?(?!.*(?:currency|date|%))/i]]
   ];
   function mapHeaders(heads){
     const m={},used=new Set();
@@ -5362,6 +5370,8 @@ document.getElementById('lockInput').addEventListener('keydown', e => {
     r.turn = (r.px!=null&&r.avol!=null)?r.px*r.avol:null;
     r.stretch = (r.px!=null&&r.e20!=null&&r.atr!=null&&r.atr>0)?s*(r.px-r.e20)/r.atr:null;   // price → 20 EMA in ATR(14), in the trade's direction
     r.bucket = r.stretch==null?null:r.stretch>2?"WAIT":r.stretch>1?"NEAR":r.stretch>=-1?"READY":"BELOW";
+    r.lo52Pct = (r.px!=null&&r.lo52!=null&&r.lo52>0)?(r.px/r.lo52-1)*100:null;    // % above the 52-week low  = price ÷ low − 1
+    r.hi52Pct = (r.px!=null&&r.hi52!=null&&r.hi52>0)?(r.px/r.hi52-1)*100:null;    // % from the 52-week high = price ÷ high − 1 (0 or more = at a fresh high)
     r.earnD = r.earn?bizDays(todayISO(),r.earn):null;
     r.earnSoon = r.earnD!=null&&r.earnD>=0&&r.earnD<=EARN_WIN;
     r.rs = (rsu&&rsu.rows)?(rsu.rows[String(r.t).toUpperCase().replace(/[^A-Z0-9]/g,"")]||null):null;
@@ -5510,6 +5520,7 @@ document.getElementById('lockInput').addEventListener('keydown', e => {
     list.forEach((sn,i)=>{ (sn.rows||[]).forEach(r=>{ if(!r||!r.t) return; (HX[r.t]=HX[r.t]||[]).push(hxRow(r,i,sn.as_of)); }); });
     const prevRows={}; if(idx>0) (list[idx-1].rows||[]).forEach(r=>{ if(r&&r.t) prevRows[r.t]=r; });
     (MODEL.rows||[]).forEach(r=>{ r._i=idx; r.evc=evcRead(r,prevRows[r.t]||null,HX[r.t]||[],s); });
+    HAS52={lo:(MODEL.rows||[]).some(r=>r.lo52!=null),hi:(MODEL.rows||[]).some(r=>r.hi52!=null)};
   }
   function pickFor(i){                 // the momentum export list of upload i under today's settings (cached per build)
     if(PICKC[i]) return PICKC[i];
@@ -5524,10 +5535,12 @@ document.getElementById('lockInput').addEventListener('keydown', e => {
   const evcPass=r=>{ const e=r.evc; if(!e||!e.loc) return false; if(EVC.off.includes(e.loc)) return false; if(EVC.cOnly&&e.cUp!==true) return false; if(EVC.allOnly&&!e.aboveAll) return false;
     if(EVC.slopeOnly&&!(e.vSlope===true&&e.cSlope===true)) return false; if(EVC.earnSkip&&r.earnSoon) return false; if(EVC.minAlign>0&&e.alignN<EVC.minAlign) return false;
     if(EVC.stackMin>0&&!(e.tidy!=null&&e.tidy>=EVC.stackMin)) return false; if(EVC.gapMin!=null&&!(e.gap!=null&&e.gap>=EVC.gapMin)) return false; if(EVC.gapMax!=null&&!(e.gap!=null&&e.gap<=EVC.gapMax)) return false;
+    if(EVC.lowOn&&HAS52.lo&&!(r.lo52Pct!=null&&r.lo52Pct>=EVC.lowMin)) return false;        // price ÷ 52-week low − 1 ≥ X %
+    if(EVC.highOn&&HAS52.hi&&!(r.hi52Pct!=null&&r.hi52Pct>=-EVC.highMax)) return false;      // price ÷ 52-week high − 1 ≥ −Y % (at or above the high always passes)
     if(EVC_BLOCKS.length&&!EVC_BLOCKS.includes(blockKey(e))) return false; return true; };
   function evcList(){ return pickTop().pick.filter(r=>r.evc); }                        // the momentum export list, with a read
   function evcRows(){ return evcList().filter(evcPass); }
-  function evcActive(){ const a=[]; if(EVC.off.length) a.push("loc: "+EVC_LOCS.filter(l=>!EVC.off.includes(l)).map(locName).join("/")); if(EVC.cOnly) a.push("C ✓"); if(EVC.allOnly) a.push(SGN()>0?"above all MAs":"below all MAs"); if(EVC.slopeOnly) a.push("slopes with"); if(EVC.earnSkip) a.push("no earnings ≤5"); if(EVC.minAlign>0) a.push("align ≥ "+EVC.minAlign); if(EVC.stackMin>0) a.push("stack ≥ "+EVC.stackMin); if(EVC.gapMin!=null) a.push("gap ≥ "+EVC.gapMin); if(EVC.gapMax!=null) a.push("gap ≤ "+EVC.gapMax); if(EVC_BLOCKS.length) a.push(EVC_BLOCKS.length+" block"+(EVC_BLOCKS.length>1?"s":"")); return a; }
+  function evcActive(){ const a=[]; if(EVC.off.length) a.push("loc: "+EVC_LOCS.filter(l=>!EVC.off.includes(l)).map(locName).join("/")); if(EVC.cOnly) a.push("C ✓"); if(EVC.allOnly) a.push(SGN()>0?"above all MAs":"below all MAs"); if(EVC.slopeOnly) a.push("slopes with"); if(EVC.earnSkip) a.push("no earnings ≤5"); if(EVC.minAlign>0) a.push("align ≥ "+EVC.minAlign); if(EVC.stackMin>0) a.push("stack ≥ "+EVC.stackMin); if(EVC.gapMin!=null) a.push("gap ≥ "+EVC.gapMin); if(EVC.gapMax!=null) a.push("gap ≤ "+EVC.gapMax); if(EVC.lowOn) a.push(HAS52.lo?"≥ "+EVC.lowMin+"% off the 52w low":"52w low: no column in this upload"); if(EVC.highOn) a.push(HAS52.hi?"≤ "+EVC.highMax+"% under the 52w high":"52w high: no column in this upload"); if(EVC_BLOCKS.length) a.push(EVC_BLOCKS.length+" block"+(EVC_BLOCKS.length>1?"s":"")); return a; }
   function toggleBlock(key){ if(!key) return; if(EVC_BLOCKS.includes(key)) EVC_BLOCKS=EVC_BLOCKS.filter(k=>k!==key); else EVC_BLOCKS=EVC_BLOCKS.concat([key]); evcFocus=null; renderEvc(); }
   function blockAt(xv,yv){ if(xv==null||yv==null||!isFinite(xv)||!isFinite(yv)||xv===0||yv===0) return null; const k=Math.min(5,Math.floor(Math.abs(yv))+1); return (yv>0?"u":"d")+k+(xv>0?"r":"l"); }   // the block under a chart point
   function ghostList(){               // names that were in an export list within the last six uploads and are not in this file — at their last known place
@@ -5976,6 +5989,7 @@ document.getElementById('lockInput').addEventListener('keydown', e => {
         "gap "+(e.gap==null?"—":e.gap.toFixed(2)+" ATR"+(e.gapPct!=null&&e.gapMax>e.gap+1e-9?" · "+e.gapPct.toFixed(0)+"% of max":""))+" · stack "+(e.tidy==null?"—":e.tidy+"/10")+" · align "+e.alignN+"/"+e.alignJ,
         "C "+(e.cUp==null?"?":e.cUp?"✓":"✗")+" · V "+(e.vUp==null?"?":e.vUp?"✓":"✗")+(r.earnSoon?" · EARN "+r.earnD+"s":"")+(e.loc==="WATCH"&&e.fromTxt?" · "+e.fromTxt:""),
         "5 "+fmtD(u==="atr"?e.a5:e.d5,u)+" · 10 "+fmtD(u==="atr"?e.a10:e.d10,u)+" · 20 "+fmtD(u==="atr"?e.a20:e.d20,u)+" · "+(e.src50||"50")+" "+fmtD(u==="atr"?e.a50:e.d50,u)+" · "+(e.src100||"100")+" "+fmtD(u==="atr"?e.a100:e.d100,u),
+        "52w: "+(r.lo52Pct==null?"low —":"+"+r.lo52Pct.toFixed(0)+"% off the low")+" · "+(r.hi52Pct==null?"high —":r.hi52Pct>=0?"at the high":r.hi52Pct.toFixed(0)+"% under the high"),
         (r.rs?"RS "+r.rs.total.toFixed(0)+" #"+r.rs.rank+" · ":"")+"seen "+(HX[r.t]||[]).length+"/"+list.length, d.on?"passes the EVC filters":"filtered out"]; };
     evcChart=new Chart(cv.getContext("2d"),{type:"scatter",data:{datasets:ds},options:{responsive:true,maintainAspectRatio:false,animation:false,
       onClick:(e,els,ch)=>{ // the chart is rebuilt on every change, so the work is deferred until Chart.js has finished with the event
@@ -5994,9 +6008,10 @@ document.getElementById('lockInput').addEventListener('keydown', e => {
     const al=e=>'<span class="mo-al" title="'+esc(e.parts.map(p=>(p[1]===true?"✓ ":p[1]===false?"✗ ":"? ")+p[0]).join("\n"))+'">'+e.parts.map(p=>p[1]===true?"<b>●</b>":p[1]===false?"<u>●</u>":"<i>○</i>").join("")+' '+e.alignN+'/'+e.alignJ+'</span>';
     const dcell=(v,strong)=>'<td style="color:'+(v==null?"var(--text3)":v>=0?"var(--green)":"var(--red)")+(strong?";font-weight:700":"")+'">'+fmtD(v,u)+'</td>';
     const any50=rows.some(r=>r.e50!=null), any100=rows.some(r=>r.e100!=null);
+    const c52=(v,ok,hi)=>'<td style="color:'+(v==null?"var(--text3)":ok?(hi&&v>=0?"var(--accent)":"var(--green)"):"var(--orange)")+(hi&&v!=null&&v>=0?";font-weight:700":"")+'" title="'+(v==null?"no 52-week value in this upload":hi?(v>=0?"at or above the 52-week high":"price ÷ 52-week high − 1"):"price ÷ 52-week low − 1")+'">'+(v==null?"—":hi&&v>=0?"at the high":(v>0?"+":"")+v.toFixed(0)+"%")+'</td>';
     let h='<table class="mo-evct"><thead><tr><th>#</th><th class="l">Ticker</th><th class="l">Location</th><th class="l" title="the rung price stands on, climbing from the 100 (and how far along the lane)">Rung</th><th title="stack tidiness: EMA pairs in this side\'s order, of 10">Stack</th><th class="l" title="price past 5 · 10 · 20 · 50 · 100, 10 vs 20 on V, 10 vs 20 on W">Align</th>'
       +'<th title="Context (1W): 10 vs 20 EMA, slopes vs the previous upload">C</th><th title="Validation (1D): 10 vs 20 EMA, slopes vs the previous upload">V</th>'
-      +'<th title="price distance from the average in this side\'s direction (positive = past it the right way)">Δ5</th><th>Δ10</th><th>Δ20</th><th>'+(any50?'Δ50':'Δ10W')+'</th><th>'+(any100?'Δ100':'Δ20W')+'</th><th title="(10 − 20) ÷ ATR on V in this side\'s direction · share of the largest gap in this run of validation">Gap</th><th>Earn</th><th>RS</th><th title="uploads this name appears in (of all stored) · uploads where it was in the export list under today\'s settings">Seen</th><th class="l">Read</th></tr></thead><tbody>';
+      +'<th title="price distance from the average in this side\'s direction (positive = past it the right way)">Δ5</th><th>Δ10</th><th>Δ20</th><th>'+(any50?'Δ50':'Δ10W')+'</th><th>'+(any100?'Δ100':'Δ20W')+'</th><th title="(10 − 20) ÷ ATR on V in this side\'s direction · share of the largest gap in this run of validation">Gap</th><th title="price ÷ 52-week low − 1 (the filter wants at least the % set above)">↑ 52w low</th><th title="price ÷ 52-week high − 1 · at the high = a fresh 52-week or all-time high (always passes)">↓ 52w high</th><th>Earn</th><th>RS</th><th title="uploads this name appears in (of all stored) · uploads where it was in the export list under today\'s settings">Seen</th><th class="l">Read</th></tr></thead><tbody>';
     rows.forEach(r=>{ const e=r.evc, hx=HX[r.t]||[]; const inL=hx.filter(x=>pickFor(x.i).has(r.t)).length;
       h+='<tr data-t="'+esc(r.t)+'"'+(evcFocus===r.t?' style="outline:1px solid var(--accent)"':'')+'><td class="mo-dim">'+(r.rank||"—")+'</td><td class="l"><span class="mo-tk" onclick="MO.story(\''+esc(r.t)+'\',true)">'+esc(r.t)+'</span><span class="mo-dim" style="display:block;font-size:10px">'+esc((r.n||"").slice(0,22))+'</span></td>'
         +'<td class="l">'+locTag(e.loc)+(e.loc==="WATCH"&&e.from?' <span class="mo-dim" title="'+esc(e.fromTxt)+'">'+(e.from==="under20"?"↗":e.from==="above10"?"↘":"→")+'</span>':'')+(e.cAgainst?' <span class="mo-tag mo-warn" title="the weekly 10 vs 20 is against this side">W ✗</span>':'')+'</td>'
@@ -6006,6 +6021,7 @@ document.getElementById('lockInput').addEventListener('keydown', e => {
         +'<td>'+yn(e.cUp)+' '+arrowS(e.s10w,e.s)+arrowS(e.s20w,e.s)+'</td><td>'+yn(e.vUp)+' '+arrowS(e.s10,e.s)+arrowS(e.s20,e.s)+'</td>'
         +dcell(u==="atr"?e.a5:e.d5)+dcell(u==="atr"?e.a10:e.d10,true)+dcell(u==="atr"?e.a20:e.d20)+dcell(u==="atr"?e.a50:e.d50)+dcell(u==="atr"?e.a100:e.d100)
         +'<td style="color:'+(e.gap==null?"var(--text3)":e.gap>0?"var(--text)":"var(--red)")+'">'+(e.gap==null?"—":e.gap.toFixed(2))+(e.gapPct!=null&&e.gapMax>e.gap+1e-9?' <span class="mo-dim" title="of the largest gap seen in the stored uploads of this run ('+e.gapMax.toFixed(2)+' ATR)">'+e.gapPct.toFixed(0)+'%</span>':'')+'</td>'
+        +c52(r.lo52Pct,r.lo52Pct!=null&&r.lo52Pct>=EVC.lowMin,false)+c52(r.hi52Pct,r.hi52Pct!=null&&r.hi52Pct>=-EVC.highMax,true)
         +'<td'+(r.earnSoon?' class="mo-warn" style="font-weight:700"':'')+'>'+(r.earnD==null?"—":r.earnD+"s")+'</td><td>'+(r.rs?r.rs.total.toFixed(0):"—")+'</td>'
         +'<td title="first seen '+esc(hx.length?hx[0].as_of:"")+'">'+hx.length+'/'+N+' · ★'+inL+'</td>'
         +'<td class="read">'+esc(locText(e.loc))+(e.loc==="WATCH"&&e.fromTxt?' <b>'+esc(e.fromTxt)+'</b>':'')+(e.cUp===false?' <b>W context against</b> ('+(sh?"10 over the 20":"10 under the 20")+' on the weekly): 1D trades off, 1H only with care.':'')+(r.earnSoon?' <b>Reports in '+r.earnD+' sessions</b> — no entry on the day.':'')+(e.loc==="RIDING"||e.loc==="MMB"?(e.a10!=null?' Now '+e.a10.toFixed(1)+' ATR from the 10'+(e.a5!=null?', '+e.a5.toFixed(1)+' from the 5.':'.'):''):'')+'</td></tr>'; });
@@ -6015,7 +6031,7 @@ document.getElementById('lockInput').addEventListener('keydown', e => {
     const rows=evcRows(); if(!rows.length){ toast("Nothing passes the EVC filters","error"); return; }
     const code=uniCode(), date=MODEL.snap?String(MODEL.snap.as_of).replace(/-/g,""):"";
     const tag=(EVC.off.length?"_L"+EVC_LOCS.filter(l=>!EVC.off.includes(l)).map(l=>locName(l)[0]).join(""):"")+(EVC.cOnly?"_C":"")+(EVC.allOnly?"_ALL":"")+(EVC.slopeOnly?"_SL":"")+(EVC.minAlign>0?"_A"+EVC.minAlign:"")+(EVC.stackMin>0?"_S"+EVC.stackMin:"")
-      +((EVC.gapMin!=null||EVC.gapMax!=null)?"_G"+(EVC.gapMin!=null?EVC.gapMin:"")+"-"+(EVC.gapMax!=null?EVC.gapMax:""):"")+(EVC.earnSkip?"_NE":"")+(EVC_BLOCKS.length?"_B"+EVC_BLOCKS.join("-"):"")+(uniSide()==="short"?"_SHORT":"");
+      +((EVC.gapMin!=null||EVC.gapMax!=null)?"_G"+(EVC.gapMin!=null?EVC.gapMin:"")+"-"+(EVC.gapMax!=null?EVC.gapMax:""):"")+(EVC.earnSkip?"_NE":"")+(EVC.lowOn&&HAS52.lo?"_LO"+EVC.lowMin:"")+(EVC.highOn&&HAS52.hi?"_HI"+EVC.highMax:"")+(EVC_BLOCKS.length?"_B"+EVC_BLOCKS.join("-"):"")+(uniSide()==="short"?"_SHORT":"");
     const sec=(name,arr)=>arr.length?"###EVC_"+code+"_"+name+"\n"+arr.map(sym).join(",")+"\n\n":"";
     let t=""; EVC_LOCS.forEach(l=>{ t+=sec(locName(l),rows.filter(r=>r.evc.loc===l)); });
     dl(t,"evc_"+code.toLowerCase()+"_"+date+tag.toLowerCase()+".txt"); const ns=t.split("###").length-1; toast("Exported "+rows.length+" EVC names"+(ns>1?" in "+ns+" sections":""),"success");
@@ -6113,6 +6129,10 @@ document.getElementById('lockInput').addEventListener('keydown', e => {
     $("moEvcStack").value=String(EVC.stackMin||0); $("moEvcStack").onchange=function(){ EVC.stackMin=parseInt(this.value)||0; saveEvc(); renderEvc(); };
     const gapIn=(id,k)=>{ const el=$(id); el.value=EVC[k]==null?"":EVC[k]; el.addEventListener("input",()=>{ const v=parseFloat(el.value); EVC[k]=isNaN(v)?null:v; saveEvc(); renderEvc(); }); };
     gapIn("moEvcGapMin","gapMin"); gapIn("moEvcGapMax","gapMax");
+    tg("moEvcLowOn","lowOn"); tg("moEvcHighOn","highOn");
+    const pctIn=(id,k,def)=>{ const el=$(id); if(!el) return; el.value=EVC[k]; el.addEventListener("input",()=>{ const v=parseFloat(el.value); if(!isNaN(v)&&v>=0){ EVC[k]=v; saveEvc(); renderEvc(); } });
+      el.addEventListener("blur",()=>{ if(!(parseFloat(el.value)>=0)){ EVC[k]=def; el.value=def; saveEvc(); renderEvc(); } }); };
+    pctIn("moEvcLowMin","lowMin",30); pctIn("moEvcHighMax","highMax",25);
     $("moEvcExt10").value=EVC.ext10; $("moEvcExt5").value=EVC.ext5;
     $("moEvcExt10").addEventListener("input",function(){ const v=parseFloat(this.value); if(!isNaN(v)&&v>0){ EVC.ext10=v; saveEvc(); build(); } });
     $("moEvcExt5").addEventListener("input",function(){ const v=parseFloat(this.value); if(!isNaN(v)&&v>0){ EVC.ext5=v; saveEvc(); build(); } });
@@ -6143,8 +6163,9 @@ document.getElementById('lockInput').addEventListener('keydown', e => {
     pick:id=>{curUni=id;curSnapId=null;renderUnis();build();},
     pickSnap:id=>{ curSnapId=id; const sn=SNAPS.find(x=>x.id===id); if(sn&&sn.universe_id!==curUni){ curUni=sn.universe_id; renderUnis(); } build(); if(window.OR&&OR.onMO)OR.onMO(); },
     map:()=>mapState, filters:()=>({smMin,volMax,clMin,postOff:[...postSet],rsOnly,rsMin,minF,topN,indCap,mapFit,mapLabels}),
-    evc:()=>evcState, evcRows:()=>evcRows().map(r=>({t:r.t,loc:r.evc.loc,locName:locName(r.evc.loc),lane:r.evc.lane,k:r.evc.k,dir:r.evc.dir,tidy:r.evc.tidy,gx:r.evc.gx,gy:r.evc.gy,block:blockKey(r.evc),align:r.evc.alignN,cUp:r.evc.cUp,vUp:r.evc.vUp,d20:r.evc.d20,a10:r.evc.a10,a5:r.evc.a5,gap:r.evc.gap,gapPct:r.evc.gapPct,from:r.evc.from,seen:(HX[r.t]||[]).length})),
-    evcAll:()=>evcList().map(r=>({t:r.t,loc:r.evc.loc,lane:r.evc.lane,k:r.evc.k,dir:r.evc.dir,tidy:r.evc.tidy,gx:r.evc.gx,gy:r.evc.gy,block:blockKey(r.evc),cUp:r.evc.cUp,vUp:r.evc.vUp,gap:r.evc.gap,from:r.evc.from})),
+    evc:()=>evcState, evcRows:()=>evcRows().map(r=>({t:r.t,loc:r.evc.loc,locName:locName(r.evc.loc),lane:r.evc.lane,k:r.evc.k,dir:r.evc.dir,tidy:r.evc.tidy,gx:r.evc.gx,gy:r.evc.gy,block:blockKey(r.evc),align:r.evc.alignN,cUp:r.evc.cUp,vUp:r.evc.vUp,d20:r.evc.d20,a10:r.evc.a10,a5:r.evc.a5,gap:r.evc.gap,gapPct:r.evc.gapPct,from:r.evc.from,lo52Pct:r.lo52Pct,hi52Pct:r.hi52Pct,seen:(HX[r.t]||[]).length})),
+    evcAll:()=>evcList().map(r=>({t:r.t,loc:r.evc.loc,lane:r.evc.lane,k:r.evc.k,dir:r.evc.dir,tidy:r.evc.tidy,gx:r.evc.gx,gy:r.evc.gy,block:blockKey(r.evc),cUp:r.evc.cUp,vUp:r.evc.vUp,gap:r.evc.gap,from:r.evc.from,lo52Pct:r.lo52Pct,hi52Pct:r.hi52Pct})),
+    has52:()=>Object.assign({},HAS52), evcSettings:()=>JSON.parse(JSON.stringify(EVC)),
     ghosts:()=>ghostList(), focus:t=>{ evcFocus=t||null; renderEvc(); }, toggleBlock, clearBlocks:()=>{ EVC_BLOCKS=[]; renderEvc(); }, blocks:()=>EVC_BLOCKS.slice(), blockAt, chartRef:()=>evcChart, readOf:t=>{ const r=(MODEL.rows||[]).find(x=>x.t===t); return r&&r.evc?JSON.parse(JSON.stringify(Object.assign({rank:r.rank,bucket:r.bucket,stretch:r.stretch,climb:r.climb,smooth:r.smooth,score:r.score},r.evc))):null; },
     evcSettings:()=>JSON.parse(JSON.stringify(EVC)), hx:t=>(HX[t]||[]).map(h=>Object.assign({inList:pickFor(h.i).has(t)},h)),
     universes:()=>UNIS.map(u=>({id:u.id,name:u.name,code:u.code,side:sideOfU(u),snaps:snapsFor(u.id).length,latest:(snapsFor(u.id).slice(-1)[0]||{}).as_of||null})),
